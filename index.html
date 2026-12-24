@@ -50,6 +50,7 @@
     ]
 }
   </script>
+  <link rel="preload" href="assets/fonts/pagella-regular.woff2" as="font" type="font/woff2" crossorigin/>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -687,6 +688,23 @@
   </script>
   <style>
 
+    /* TeX Gyre Pagella servito dal sito stesso (nessuna richiesta a terzi) */
+    @font-face {
+      font-family: 'Pagella Sito'; font-weight: 400; font-style: normal; font-display: swap;
+      src: url('assets/fonts/pagella-regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Pagella Sito'; font-weight: 700; font-style: normal; font-display: swap;
+      src: url('assets/fonts/pagella-bold.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Pagella Sito'; font-weight: 400; font-style: italic; font-display: swap;
+      src: url('assets/fonts/pagella-italic.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Pagella Sito'; font-weight: 700; font-style: italic; font-display: swap;
+      src: url('assets/fonts/pagella-bolditalic.woff2') format('woff2');
+    }
     :root {
       --blue:      #004699;
       --blue-mid:  #0066cc;
@@ -696,7 +714,7 @@
       --rule:      #b4c8e0;
       --bg:        #fff;
       --text:      #222;
-      --font-main: 'TeX Gyre Pagella', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+      --font-main: 'Pagella Sito', 'TeX Gyre Pagella', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
       --font-sans: 'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --max-width: 900px;
     }
@@ -762,6 +780,7 @@
       text-decoration-thickness: 0.05em;
       text-underline-offset: 0.18em;
     }
+    .cv-links a { white-space: nowrap; }
     .cv-contacts a:hover { text-decoration-thickness: 0.1em; }
     /* width/height sono dichiarati come attributi HTML (per il CLS), ma
        qui la foto è scalata per altezza: width:auto evita lo stiramento. */
@@ -800,16 +819,18 @@
        margini che erano sull'h1 si spostano sul summary, così il bordo passa
        sotto sia il titolo che il marker. */
     .cv-section { margin: 0; }
+    .cv-section[open] { margin-bottom: 2.4rem; }
     .cv-section > summary {
       list-style: none; cursor: pointer; outline: none;
       display: flex; align-items: baseline; justify-content: space-between;
-      margin: 3rem 0 0.5rem;
-      padding-bottom: 0.3rem;
+      margin: 1.3rem 0 0.7rem;
+      padding-bottom: 0.35rem;
       border-bottom: 1px solid var(--rule);
     }
     .cv-section > summary::-webkit-details-marker { display: none; }
     .cv-section > summary > h1 {
       margin: 0; padding-bottom: 0; border-bottom: none; flex: 1;
+      font-size: 1.05rem;
     }
     .cv-section > summary::after {
       content: "−";
@@ -834,9 +855,9 @@
     /* Sottosezioni (Monografie, Curatele, Articoli, ecc.): header etichetta
        maiuscoletto sans, separatore in alto, marcatore +/− a destra. */
     details.pub-subsection {
-      margin: 1.4rem 0 0;
-      border-top: 1px solid var(--rule);
-      padding-top: 0.7rem;
+      margin: 0.55rem 0 0;
+      border-top: 1px solid var(--blue-pale);
+      padding-top: 0.55rem;
     }
     details.pub-subsection:first-of-type {
       margin-top: 0.6rem;
@@ -846,15 +867,15 @@
     details.pub-subsection > summary {
       list-style: none; cursor: pointer; outline: none;
       display: flex; align-items: baseline; justify-content: space-between;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0;
     }
+    details.pub-subsection[open] > summary { margin-bottom: 0.6rem; }
     details.pub-subsection > summary::-webkit-details-marker { display: none; }
     details.pub-subsection > summary > h2 {
       margin: 0;
       font-family: var(--font-sans);
-      font-size: 0.78rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--blue);
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--gray);
       flex: 1;
     }
     details.pub-subsection > summary::after {
@@ -865,6 +886,7 @@
       margin-left: 1rem;
       transition: color 0.15s;
     }
+    .pub-count { font-weight: 400; color: var(--gray-light); margin-left: 0.35rem; }
     details.pub-subsection:not([open]) > summary::after { content: "+"; }
     details.pub-subsection > summary:hover::after { color: var(--blue-mid); }
     details.pub-subsection > summary:hover > h2 { color: var(--blue-mid); }
@@ -949,6 +971,9 @@
     footer a:hover { text-decoration-thickness: 0.1em; }
     footer .cv-updated { text-align: right; font-style: italic;
                          margin: 0.4rem 0 0; }
+    footer .privacy { margin: 0.6rem 0 0; }
+    footer .privacy summary { cursor: pointer; }
+    footer .privacy p { margin: 0.5rem 0 0; line-height: 1.5; }
     /* Nav: brand e toggle nascosti su desktop (visibili solo su mobile) */
     .nav-brand { display: none; }
     .nav-toggle {
@@ -959,8 +984,8 @@
       transition: background 0.15s;
     }
     .nav-toggle:hover { background: rgba(255,255,255,0.12); }
-    /* Nav hamburger: tablet e mobile ≤ 800px */
-    @media (max-width: 800px) {
+    /* Nav hamburger: tablet e mobile ≤ 1060px */
+    @media (max-width: 1060px) {
       nav {
         overflow: visible;      /* il dropdown può sforare l'altezza della barra */
         display: flex; align-items: center; justify-content: space-between;
@@ -988,7 +1013,9 @@
     /* Responsive fine (≤ 600px) */
     @media (max-width: 600px) {
       html { font-size: 15px; }
-      .cv-header { flex-direction: column-reverse; align-items: center; text-align: center; }
+      .cv-header { flex-direction: column-reverse; align-items: center; text-align: center;
+                   gap: 1.2rem; }
+      .cv-header p { text-align: center; }
       dt { float: none; width: auto; margin-bottom: 0.1rem; }
       dd { margin-left: 0; padding-left: 0.8rem;
            border-left: 2px solid var(--rule); margin-bottom: 1rem; }
@@ -1006,7 +1033,7 @@
     <li><a href="#profilo-breve-per-sito">Profilo</a></li>
     <li><a href="#posizione">Posizione</a></li>
     <li><a href="#progetti-finanziati-in-seguito-a-peer-evaluation">Progetti</a></li>
-    <li><a href="#organizzazione-di-convegni-e-conferenze">Organizzazione convegni</a></li>
+    <li><a href="#organizzazione-di-convegni-e-conferenze">Convegni</a></li>
     <li><a href="#divulgazione">Divulgazione</a></li>
     <li><a href="#pubblicazioni">Pubblicazioni</a></li>
     <li><a href="#digital-humanities">Digital Humanities</a></li>
@@ -1171,7 +1198,7 @@ Referente universitario per il Dipartimento DIRAAS, Università di Genova
 </dl>
 </details>
 <details class="cv-section" data-section="organizzazione-di-convegni-e-conferenze">
-<summary><h1 data-cv_menu_title="Organizzazione convegni"
+<summary><h1 data-cv_menu_title="Convegni"
 id="organizzazione-di-convegni-e-conferenze">Organizzazione di convegni
 e conferenze</h1></summary>
 
@@ -1250,11 +1277,11 @@ Studenti.it (sotto la direzione di Marco Santagata)
 </dd>
 </dl>
 </details>
-<details class="cv-section" data-section="pubblicazioni">
+<details open class="cv-section" data-section="pubblicazioni">
 <summary><h1 id="pubblicazioni">Pubblicazioni</h1></summary>
 
-<details class="pub-subsection"><summary><h2 id="monografie-e-edizioni-critiche">Monografie e edizioni
-critiche</h2></summary>
+<details open class="pub-subsection"><summary><h2 id="monografie-e-edizioni-critiche">Monografie e edizioni
+critiche <span class="pub-count">(5)</span></h2></summary>
 <ul>
 <li><span class="smallcaps">Alessandro Tassoni</span>, <em>La secchia
 rapita</em>, edizione commentata (con <span class="smallcaps">Maria
@@ -1262,20 +1289,20 @@ Cristina Cabani</span> e <span class="smallcaps">Ottavio Besomi</span>).
 Di prossima uscita nella collana della Fondazione Bembo (2027).</li>
 <li><span class="smallcaps">Giovan Francesco Loredan</span>, <em>Novelle
 amorose</em>, edizione critica commentata. In preparazione.</li>
-<li><span class="citation" data-cites="lazzarini2021c"><details class="pub-entry"><summary><div
+<li><span class="citation" data-cites="lazzarini2021c"><details open class="pub-entry"><summary><div
 class="csl-block"><em>I fiscali del Diavolo. Muratori, Fontanini e
 Castelvetro</em></div></summary><div class="csl-block">Pisa, ETS,
 2021</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020a"><details class="pub-entry"><summary><div
+<li><span class="citation" data-cites="lazzarini2020a"><details open class="pub-entry"><summary><div
 class="csl-block"><em>«Pazza cosa sarebbe la poesia». Alessandro Tassoni
 lettore del Trecento fra Barocco ed Età Muratoriana</em></div></summary><div
 class="csl-block">Modena, Franco Cosimo Panini, 2020</div></details></span></li>
-<li><span class="citation" data-cites="cortese2018a"><details class="pub-entry"><summary><div
+<li><span class="citation" data-cites="cortese2018a"><details open class="pub-entry"><summary><div
 class="csl-block"><span class="smallcaps">Giulio Cesare Cortese</span>,
 <em>La Rosa. Favola</em></div></summary><div class="csl-block">a cura di Andrea
 Lazzarini, Lucca, Pacini Fazzi, 2018</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="curatele">Curatele</h2></summary>
+</details><details class="pub-subsection"><summary><h2 id="curatele">Curatele <span class="pub-count">(3)</span></h2></summary>
 <ul>
 <li>(Insieme a <span class="smallcaps">Claudia Murru</span>) –
 <em>Patologie della scrittura. Antropologia e critica letteraria
@@ -1292,7 +1319,7 @@ class="smallcaps">Andrea Lazzarini</span> (a cura di), <em>Francesco
 Bracciolini. Gli <span>«Ozi»</span> e la corte</em></div></summary><div
 class="csl-block">Pisa, Pisa University Press, 2020</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="articoli-in-rivista">Articoli in rivista</h2></summary>
+</details><details class="pub-subsection"><summary><h2 id="articoli-in-rivista">Articoli in rivista <span class="pub-count">(24)</span></h2></summary>
 <ul>
 <li><span class="citation" data-cites="lazzarini2026b"><details class="pub-entry"><summary><div
 class="csl-block"><em>Tasso e gli alienisti. Un excursus
@@ -1423,7 +1450,7 @@ libri di disegno in una dichiarazione di poetica
 mariniana</em></div></summary><div class="csl-block">«Italianistica», XL, 2011,
 pp. 73-85</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="parti-di-monografia">Parti di monografia</h2></summary>
+</details><details class="pub-subsection"><summary><h2 id="parti-di-monografia">Parti di monografia <span class="pub-count">(17)</span></h2></summary>
 <ul>
 <li><span class="citation" data-cites="lazzarini2026a"><details class="pub-entry"><summary><div
 class="csl-block"><em>Trame, caso e provvidenza. Ancora sulla storia
@@ -1555,7 +1582,7 @@ Cappelletti</span>, <span class="smallcaps">Irina Artemieva</span>,
 Firenze, EDIFIR, 2012, pp. 185-226 [Lazzarini: 207-215, note
 57-97]</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="voci-di-enciclopedia">Voci di enciclopedia</h2></summary>
+</details><details class="pub-subsection"><summary><h2 id="voci-di-enciclopedia">Voci di enciclopedia <span class="pub-count">(2)</span></h2></summary>
 <ul>
 <li><span class="citation" data-cites="lazzarini2019a"><details class="pub-entry"><summary><div
 class="csl-block"><em>Tassoni, Alessandro</em></div></summary><div
@@ -1600,7 +1627,13 @@ href="https://www.aspi.unimib.it/it/progetti/theorizing-the-passions-paolo-mante
 </main>
 <footer>
   <p>Andrea Lazzarini · Università degli Studi di Genova, DIRAAS · <a href="mailto:andrea.lazzarini@unige.it">andrea.lazzarini@unige.it</a></p>
-  <p class="cv-updated">aggiornato: 9 dicembre 2026</p>
+  <details class="privacy">
+    <summary>Privacy</summary>
+    <p>Questo sito è curato da Andrea Lazzarini (<a href="mailto:andrea.lazzarini@unige.it">andrea.lazzarini@unige.it</a>), titolare del trattamento. Non usa cookie, statistiche di accesso, moduli o altri strumenti di tracciamento.</p>
+    <p>Le pagine sono ospitate da GitHub Pages: a ogni visita GitHub registra e conserva l’indirizzo IP del visitatore per ragioni di sicurezza (legittimo interesse, art. 6, par. 1, lett. f del GDPR). Chi cura il sito non ha accesso a questi dati. GitHub può trasferirli negli Stati Uniti, con le garanzie descritte, insieme ai criteri di conservazione, nella sua <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">informativa sulla privacy</a> (in inglese). I link ad altri siti li contattano solo se vengono aperti.</p>
+    <p>Per chiedere l’accesso ai propri dati, la rettifica, la cancellazione o la limitazione del trattamento, oppure per opporsi, si può scrivere all’indirizzo qui sopra o, per i dati registrati da GitHub, a <a href="mailto:privacy@github.com">privacy@github.com</a>. Resta il diritto di reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+  </details>
+  <p class="cv-updated">aggiornato: 24 dicembre 2026</p>
 </footer>
 <script>(function () {
   var nav    = document.getElementById('site-nav');
