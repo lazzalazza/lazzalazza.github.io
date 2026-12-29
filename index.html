@@ -160,7 +160,7 @@
             "position": 9,
             "item": {
                 "@type": "Book",
-                "name": "(Insieme a Duccio Tongiorgi ) – Sezione di articoli su De Roberto in «Rassegna Europea della Letteratura Italiana» (3, 2023)",
+                "name": "(Insieme a Duccio Tongiorgi ) – Sezione di articoli su De Roberto in «Rassegna Europea della Letteratura Italiana» (61–62, 2023)",
                 "author": {
                     "@type": "Person",
                     "name": "Andrea Lazzarini"
@@ -993,14 +993,13 @@
     [data-profile-lang] ul        { margin: 0.2rem 0 0.6rem; }
     [data-profile-lang] ul li     { margin-bottom: 0.05rem; line-height: 1.45; }
     [data-profile-lang] ul li p   { margin: 0; }
-    /* Switcher lingua accanto al titolo "Profilo" */
+    /* Selettore della lingua in cima alla pagina */
     .lang-toggle {
       font-family: var(--font-sans); font-size: 0.78rem;
       color: var(--gray-light); font-weight: 400;
       text-transform: none; letter-spacing: 0;
-      margin-left: 0.8rem; user-select: none;
-      vertical-align: middle;
-      display: inline-flex; align-items: center; gap: 0.15rem;
+      margin-top: 0.8rem; margin-bottom: -1.6rem; user-select: none;
+      display: flex; justify-content: flex-end; align-items: center; gap: 0.15rem;
     }
     /* Touch target ≥ 28×28: soddisfa WCAG 2.5.8 (24px) con margine. */
     .lang-toggle button {
@@ -1090,29 +1089,30 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
   </button>
   <ul id="nav-menu">
-    <li><a href="#profilo-breve-per-sito">Profilo</a></li>
-    <li><a href="#posizione">Posizione</a></li>
-    <li><a href="#progetti-finanziati-in-seguito-a-peer-evaluation">Progetti</a></li>
-    <li><a href="#organizzazione-di-convegni-e-conferenze">Convegni</a></li>
-    <li><a href="#divulgazione">Divulgazione</a></li>
-    <li><a href="#pubblicazioni">Pubblicazioni</a></li>
+    <li><a href="#profilo-breve-per-sito"><span data-profile-lang="it">Profilo</span><span data-profile-lang="en" lang="en" hidden>Profile</span></a></li>
+    <li><a href="#posizione"><span data-profile-lang="it">Posizione</span><span data-profile-lang="en" lang="en" hidden>Position</span></a></li>
+    <li><a href="#progetti-finanziati-in-seguito-a-peer-evaluation"><span data-profile-lang="it">Progetti</span><span data-profile-lang="en" lang="en" hidden>Projects</span></a></li>
+    <li><a href="#organizzazione-di-convegni-e-conferenze"><span data-profile-lang="it">Convegni</span><span data-profile-lang="en" lang="en" hidden>Conferences</span></a></li>
+    <li><a href="#divulgazione"><span data-profile-lang="it">Divulgazione</span><span data-profile-lang="en" lang="en" hidden>Outreach</span></a></li>
+    <li><a href="#pubblicazioni"><span data-profile-lang="it">Pubblicazioni</span><span data-profile-lang="en" lang="en" hidden>Publications</span></a></li>
     <li><a href="#digital-humanities">Digital Humanities</a></li>
   </ul>
 </nav>
 <main>
+<div class="lang-toggle" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" class="active" aria-pressed="true" aria-label="Italiano">it</button> / <button type="button" data-lang="en" aria-pressed="false" aria-label="English">en</button></div>
 <header class="cv-header">
   <div class="cv-info">
     <h1>Andrea Lazzarini</h1>
-    <p class="cv-position">Professore Associato di Letteratura Italiana<br>
-    Università degli Studi di Genova, DIRAAS</p>
+    <p class="cv-position"><span data-profile-lang="it">Professore Associato di Letteratura Italiana</span><span data-profile-lang="en" lang="en" hidden>Associate Professor of Italian Literature</span><br>
+    <span data-profile-lang="it">Università degli Studi di Genova, DIRAAS</span><span data-profile-lang="en" lang="en" hidden>University of Genoa, DIRAAS</span></p>
     <p class="cv-contacts">
       <a href="mailto:andrea.lazzarini@unige.it">andrea.lazzarini@unige.it</a> &middot;
-      Università di Genova (DIRAAS), via Balbi 2, 16126 Genova
+      <span data-profile-lang="it">Università di Genova (DIRAAS), via Balbi 2, 16126 Genova</span><span data-profile-lang="en" lang="en" hidden>University of Genoa (DIRAAS), via Balbi 2, 16126 Genoa, Italy</span>
     </p>
     <p class="cv-contacts cv-links">
       <a href="https://orcid.org/0000-0002-9817-9007"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zM8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM8 4.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM7.5 7h1v5h-1z"/></svg>ORCID</a> &middot;
       <a href="https://scholar.google.com/citations?hl=it&user=PSkefNcAAAAJ"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><path d="M8 1.5L1 6l7 2.5L15 6 8 1.5zM3 8v3.5c1.2.9 2.9 1.5 5 1.5s3.8-.6 5-1.5V8L8 10.5 3 8z"/></svg>Google Scholar</a> &middot;
-      <a href="https://diraas.unige.it/andrea.lazzarini%40unige.it"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><path d="M2 8h12v7H2zM8 2L1 8h14z"/></svg>Pagina DIRAAS</a> &middot;
+      <a href="https://diraas.unige.it/andrea.lazzarini%40unige.it"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><path d="M2 8h12v7H2zM8 2L1 8h14z"/></svg><span data-profile-lang="it">Pagina DIRAAS</span><span data-profile-lang="en" lang="en" hidden>DIRAAS page</span></a> &middot;
       <a href="https://unige-it1.academia.edu/AndreaLazzarini"><svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-right:2px"><path d="M8 1.5L1 6l7 2.5L15 6 8 1.5zM3 8v3.5c1.2.9 2.9 1.5 5 1.5s3.8-.6 5-1.5V8L8 10.5 3 8z"/></svg>Academia.edu</a>
     </p>
   </div>
@@ -1122,7 +1122,7 @@
 </header>
 <details open class="cv-section" data-section="profilo-breve-per-sito">
 <summary><h1 data-cv_short_title="Profilo" data-cv_menu_title="Profilo"
-id="profilo-breve-per-sito">Profilo <span class="lang-toggle"><button type="button" data-lang="it" class="active">it</button> / <button type="button" data-lang="en">en</button></span></h1></summary>
+data-cv_title_en="Profile" id="profilo-breve-per-sito"><span data-profile-lang="it">Profilo</span><span data-profile-lang="en" lang="en" hidden>Profile</span></h1></summary>
 
 <div data-profile-lang="it">
 
@@ -1161,7 +1161,7 @@ Francesco Loredan).</li>
 <li>Filologia d’autore, ecdotica e digital humanities</li>
 </ul>
 </div>
-<div data-profile-lang="en" hidden>
+<div data-profile-lang="en" lang="en" hidden>
 
 <p>My research focuses on Italian literature from the sixteenth to the
 nineteenth century, with particular attention to the relationship
@@ -1205,7 +1205,7 @@ centuries (Cortese, Basile)</li>
 
 </details>
 <details class="cv-section" data-section="posizione">
-<summary><h1 id="posizione">Posizione</h1></summary>
+<summary><h1 data-cv_title_en="Position" id="posizione"><span data-profile-lang="it">Posizione</span><span data-profile-lang="en" lang="en" hidden>Position</span></h1></summary>
 
 <dl>
 <dt>1/10/2024–</dt>
@@ -1225,8 +1225,10 @@ degli Studi di Genova
 </details>
 <details class="cv-section" data-section="progetti-finanziati-in-seguito-a-peer-evaluation">
 <summary><h1 data-cv_menu_title="Progetti"
-id="progetti-finanziati-in-seguito-a-peer-evaluation">Progetti
-finanziati in seguito a <em>peer evaluation</em></h1></summary>
+data-cv_title_en="Peer-reviewed funded projects"
+data-cv_menu_en="Projects"
+id="progetti-finanziati-in-seguito-a-peer-evaluation"><span data-profile-lang="it">Progetti
+finanziati in seguito a <em>peer evaluation</em></span><span data-profile-lang="en" lang="en" hidden>Peer-reviewed funded projects</span></h1></summary>
 
 <dl>
 <dt>2023–2026</dt>
@@ -1259,8 +1261,9 @@ Referente universitario per il Dipartimento DIRAAS, Università di Genova
 </details>
 <details class="cv-section" data-section="organizzazione-di-convegni-e-conferenze">
 <summary><h1 data-cv_menu_title="Convegni"
-id="organizzazione-di-convegni-e-conferenze">Organizzazione di convegni
-e conferenze</h1></summary>
+data-cv_title_en="Conference organization" data-cv_menu_en="Conferences"
+id="organizzazione-di-convegni-e-conferenze"><span data-profile-lang="it">Organizzazione di convegni
+e conferenze</span><span data-profile-lang="en" lang="en" hidden>Conference organization</span></h1></summary>
 
 <dl>
 <dt>11–13/09/2025</dt>
@@ -1299,7 +1302,8 @@ Organizzazione convegno, Università di Genova<br />
 </dl>
 </details>
 <details class="cv-section" data-section="divulgazione">
-<summary><h1 id="divulgazione">Divulgazione</h1></summary>
+<summary><h1 data-cv_title_en="Public engagement" data-cv_menu_en="Outreach"
+id="divulgazione"><span data-profile-lang="it">Divulgazione</span><span data-profile-lang="en" lang="en" hidden>Public engagement</span></h1></summary>
 
 <dl>
 <dt>11/05/2025</dt>
@@ -1337,10 +1341,11 @@ Studenti.it (sotto la direzione di Marco Santagata)
 </dl>
 </details>
 <details open class="cv-section" data-section="pubblicazioni">
-<summary><h1 id="pubblicazioni">Pubblicazioni</h1></summary>
+<summary><h1 data-cv_title_en="Publications"
+id="pubblicazioni"><span data-profile-lang="it">Pubblicazioni</span><span data-profile-lang="en" lang="en" hidden>Publications</span></h1></summary>
 
-<details open class="pub-subsection"><summary><h2 id="monografie-e-edizioni-critiche">Monografie e edizioni
-critiche <span class="pub-count">(5)</span></h2></summary>
+<details open class="pub-subsection"><summary><h2 data-cv_title_en="Monographs and critical editions"
+id="monografie-e-edizioni-critiche"><span data-profile-lang="it">Monografie e edizioni critiche</span><span data-profile-lang="en" lang="en" hidden>Monographs and critical editions</span> <span class="pub-count">(5)</span></h2></summary>
 <ul>
 <li><span class="smallcaps">Alessandro Tassoni</span>, <em>La secchia
 rapita</em>, edizione commentata (con <span class="smallcaps">Maria
@@ -1361,7 +1366,7 @@ class="csl-block"><span class="smallcaps">Giulio Cesare Cortese</span>,
 <em>La Rosa. Favola</em></div></summary><div class="csl-block">a cura di Andrea
 Lazzarini, Lucca, Pacini Fazzi, 2018</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="curatele">Curatele <span class="pub-count">(5)</span></h2></summary>
+</details><details class="pub-subsection"><summary><h2 data-cv_title_en="Edited volumes" id="curatele"><span data-profile-lang="it">Curatele</span><span data-profile-lang="en" lang="en" hidden>Edited volumes</span> <span class="pub-count">(5)</span></h2></summary>
 <ul>
 <li><em>Meraviglie d’amore. Studi offerti a Maria Cristina Cabani dagli
 allievi</em>, Pisa, ETS. In corso di stampa.</li>
@@ -1377,14 +1382,15 @@ Academia. Rivista di studi camporesiani» (nn. 1–2/2025 [2026])<br />
 <a href="https://dnacamporesi.unibo.it/issue/view/1549">fasc. 2</a></li>
 <li>(Insieme a <span class="smallcaps">Duccio Tongiorgi</span>) –
 Sezione di articoli su De Roberto in «Rassegna Europea della Letteratura
-Italiana» (3, 2023)</li>
+Italiana» (61–62, 2023)</li>
 <li><span class="citation" data-cites="continilazzarini2020a"><details class="pub-entry"><summary><div
 class="csl-block"><span class="smallcaps">Federico Contini</span>, <span
 class="smallcaps">Andrea Lazzarini</span> (a cura di), <em>Francesco
 Bracciolini. Gli <span>«Ozi»</span> e la corte</em></div></summary><div
 class="csl-block">Pisa, Pisa University Press, 2020</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="articoli-in-rivista">Articoli in rivista <span class="pub-count">(25)</span></h2></summary>
+</details><details class="pub-subsection"><summary><h2 data-cv_title_en="Journal articles"
+id="articoli-in-rivista"><span data-profile-lang="it">Articoli in rivista</span><span data-profile-lang="en" lang="en" hidden>Journal articles</span> <span class="pub-count">(25)</span></h2></summary>
 <ul>
 <li><span class="citation" data-cites="lazzarini2026b"><details class="pub-entry"><summary><div
 class="csl-block"><em>Tasso e gli alienisti. Un excursus
@@ -1519,7 +1525,8 @@ libri di disegno in una dichiarazione di poetica
 mariniana</em></div></summary><div class="csl-block">«Italianistica», XL, 2011,
 pp. 73-85</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="parti-di-monografia">Parti di monografia <span class="pub-count">(19)</span></h2></summary>
+</details><details class="pub-subsection"><summary><h2 data-cv_title_en="Book chapters" id="parti-di-monografia"><span data-profile-lang="it">Parti di
+monografia</span><span data-profile-lang="en" lang="en" hidden>Book chapters</span> <span class="pub-count">(19)</span></h2></summary>
 <ul>
 <li><em>Amori sacrileghi. Riscritture libertine di un aneddoto antico
 (G.B. Marino, G.F. Loredan)</em>, in <em>Meraviglie d’amore. Studi
@@ -1664,7 +1671,8 @@ class="smallcaps">Francesca Cappelletti</span>, <span
 class="smallcaps">Irina Artemieva</span>, Firenze, EDIFIR, 2012, pp.
 185-226 [Lazzarini: 207-215, note 57-97]</div></details></span></li>
 </ul>
-</details><details class="pub-subsection"><summary><h2 id="voci-di-enciclopedia">Voci di enciclopedia <span class="pub-count">(2)</span></h2></summary>
+</details><details class="pub-subsection"><summary><h2 data-cv_title_en="Encyclopedia entries"
+id="voci-di-enciclopedia"><span data-profile-lang="it">Voci di enciclopedia</span><span data-profile-lang="en" lang="en" hidden>Encyclopedia entries</span> <span class="pub-count">(2)</span></h2></summary>
 <ul>
 <li><span class="citation" data-cites="lazzarini2019a"><details class="pub-entry"><summary><div
 class="csl-block"><em>Tassoni, Alessandro</em></div></summary><div
@@ -1683,7 +1691,8 @@ role="doc-biblioref">https://www.treccani.it/enciclopedia/bio-stigliani-tommaso-
 </ul>
 </details></details>
 <details class="cv-section" data-section="digital-humanities">
-<summary><h1 id="digital-humanities">Digital Humanities</h1></summary>
+<summary><h1 data-cv_title_en="Digital Humanities"
+id="digital-humanities">Digital Humanities</h1></summary>
 
 <dl>
 <dt>2023–</dt>
@@ -1708,14 +1717,14 @@ href="https://www.aspi.unimib.it/it/progetti/theorizing-the-passions-paolo-mante
 
 </main>
 <footer>
-  <p>Andrea Lazzarini · Università degli Studi di Genova, DIRAAS · <a href="mailto:andrea.lazzarini@unige.it">andrea.lazzarini@unige.it</a></p>
+  <p>Andrea Lazzarini · <span data-profile-lang="it">Università degli Studi di Genova, DIRAAS</span><span data-profile-lang="en" lang="en" hidden>University of Genoa, DIRAAS</span> · <a href="mailto:andrea.lazzarini@unige.it">andrea.lazzarini@unige.it</a></p>
   <details class="privacy">
     <summary>Privacy</summary>
     <p>Questo sito è curato da Andrea Lazzarini (<a href="mailto:andrea.lazzarini@unige.it">andrea.lazzarini@unige.it</a>), titolare del trattamento. Non usa cookie, statistiche di accesso, moduli o altri strumenti di tracciamento.</p>
     <p>Le pagine sono ospitate da GitHub Pages: a ogni visita GitHub registra e conserva l’indirizzo IP del visitatore per ragioni di sicurezza (legittimo interesse, art. 6, par. 1, lett. f del GDPR). Chi cura il sito non ha accesso a questi dati. GitHub può trasferirli negli Stati Uniti, con le garanzie descritte, insieme ai criteri di conservazione, nella sua <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">informativa sulla privacy</a> (in inglese). I link ad altri siti li contattano solo se vengono aperti.</p>
     <p>Per chiedere l’accesso ai propri dati, la rettifica, la cancellazione o la limitazione del trattamento, oppure per opporsi, si può scrivere all’indirizzo qui sopra o, per i dati registrati da GitHub, a <a href="mailto:privacy@github.com">privacy@github.com</a>. Resta il diritto di reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
   </details>
-  <p class="cv-updated">aggiornato: 29 dicembre 2026</p>
+  <p class="cv-updated"><span data-profile-lang="it">aggiornato: 29 dicembre 2026</span><span data-profile-lang="en" lang="en" hidden>updated: 29 December 2026</span></p>
 </footer>
 <script>(function () {
   var nav    = document.getElementById('site-nav');
@@ -1765,7 +1774,8 @@ href="https://www.aspi.unimib.it/it/progetti/theorizing-the-passions-paolo-mante
   if (location.hash) handleHash();
 }());
 
-// Switcher lingua per il Profilo (mostra/nasconde i div data-profile-lang)
+// Selettore della lingua (mostra/nasconde gli elementi data-profile-lang).
+// ?lang=en apre direttamente la versione inglese; nessun cookie.
 (function () {
   var buttons = document.querySelectorAll('.lang-toggle button[data-lang]');
   if (!buttons.length) return;
@@ -1774,12 +1784,20 @@ href="https://www.aspi.unimib.it/it/progetti/theorizing-the-passions-paolo-mante
       el.hidden = (el.getAttribute('data-profile-lang') !== lang);
     });
     buttons.forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
     });
   }
   buttons.forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-lang');
+      setLang(lang);
+      if (location.protocol !== 'file:') history.replaceState(null, '',
+        location.pathname + (lang === 'en' ? '?lang=en' : '') + location.hash);
+    });
   });
+  if (/[?&]lang=en(&|$)/.test(location.search)) setLang('en');
 }());</script>
 </body>
 </html>
