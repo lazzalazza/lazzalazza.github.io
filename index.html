@@ -772,11 +772,12 @@
       --gray:      #555;
       --gray-light:#6c6c6c;   /* WCAG AA su bianco: 5.74:1 — ex #888 era 3.54:1 */
       --rule:      #b4c8e0;
+      --line:      #dfe5ec;   /* filetti: menu, gruppi, piè di pagina */
       --bg:        #fff;
       --text:      #222;
       --font-main: 'Pagella Sito', 'TeX Gyre Pagella', 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
       --font-sans: 'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      --max-width: 900px;
+      --max-width: 800px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html {
@@ -784,7 +785,7 @@
       scroll-behavior: smooth;
       /* Compensa la nav fissa in alto: lo scroll a un'ancora si ferma sotto
          di essa, lasciando il titolo della sezione visibile. */
-      scroll-padding-top: 3.6rem;
+      scroll-padding-top: 4.6rem;
     }
     body {
       font-family: var(--font-main);
@@ -793,42 +794,35 @@
       line-height: 1.7;
       margin: 0; padding: 0;
     }
-    /* Nav — riga singola, centrata, scroll orizzontale su mobile */
+    /* Menu: fondo bianco, filetto sottile, allineato alla colonna di testo */
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: var(--blue);
-      overflow-x: auto;          /* scroll orizzontale invece del wrapping */
-      scrollbar-width: none;     /* Firefox: nascondi scrollbar */
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
-    nav::-webkit-scrollbar { display: none; }  /* Chrome/Safari */
     nav ul {
-      list-style: none; margin: 0; padding: 0;
-      display: flex; flex-wrap: nowrap; justify-content: center;
-      min-width: max-content;    /* evita la compressione delle voci */
+      list-style: none; margin: 0 auto; padding: 0 1.5rem;
+      max-width: var(--max-width);
+      display: flex; justify-content: space-between;
     }
     nav ul li a {
-      display: block; color: #fff; text-decoration: none;
-      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.72rem 1.1rem; transition: background 0.15s;
-      white-space: nowrap;
+      display: block; color: var(--blue); text-decoration: none;
+      font-size: 0.88rem; padding: 0.75rem 0; white-space: nowrap;
     }
-    nav ul li a:hover { background: rgba(255,255,255,0.12); }
-    /* Sottile separatore verticale tra le voci */
-    nav ul li + li { border-left: 1px solid rgba(255,255,255,0.2); }
+    nav ul li a:hover { text-decoration: underline; text-underline-offset: 0.25em;
+                        text-decoration-thickness: 0.06em; }
     /* Layout */
     main { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem 4rem; }
     /* Header */
     .cv-header {
-      display: flex; align-items: flex-start; gap: 2rem;
-      border-bottom: 3px solid var(--blue);
-      padding: 2.5rem 0 1.8rem; margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 2.5rem;
+      padding: 1.6rem 0 0; margin-bottom: 2.4rem;
     }
     .cv-info { flex: 1; }
-    .cv-info h1 { font-family: var(--font-main); font-size: 2.1rem; font-weight: bold;
-                  color: var(--blue); margin: 0 0 0.3rem; line-height: 1.2; }
+    .cv-info h1 { font-family: var(--font-main); font-size: 2.5rem; font-weight: bold;
+                  color: var(--blue); margin: 0 0 0.5rem; line-height: 1.15; }
     .cv-position { font-size: 0.96rem; color: var(--gray); font-style: italic;
-                   margin: 0.25rem 0 0.6rem; line-height: 1.45; }
+                   margin: 0 0 0.9rem; line-height: 1.45; }
     .cv-contacts { font-size: 0.84rem; color: var(--gray); margin: 0; }
     .cv-contacts.cv-links { margin-top: 0.35rem; }
     /* Link dei contatti: sempre sottolineati (WCAG: i link non devono essere
@@ -841,164 +835,87 @@
       text-underline-offset: 0.18em;
     }
     .cv-links a { white-space: nowrap; }
+    .cv-links svg { display: none; }
     .cv-contacts a:hover { text-decoration-thickness: 0.1em; }
     /* width/height sono dichiarati come attributi HTML (per il CLS), ma
        qui la foto è scalata per altezza: width:auto evita lo stiramento. */
     .cv-photo img { max-height: 170px; width: auto; height: auto;
-                    border-radius: 3px;
-                    box-shadow: 0 2px 10px rgba(0,0,0,0.18); }
-    /* Sezioni */
-    h1 { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 700;
-         color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em;
-         margin: 3rem 0 0.5rem; padding-bottom: 0.3rem;
-         border-bottom: 1px solid var(--rule); }
-    h2 { font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600;
-         color: var(--gray); margin: 1.6rem 0 0.3rem; }
+                    border-radius: 3px; display: block; }
+    /* Titoli: stesso carattere del testo, senza maiuscolo né filetti */
+    h1 { font-family: var(--font-main); font-size: 1.5rem; font-weight: 700;
+         color: var(--blue); line-height: 1.25; margin: 0 0 0.9rem; }
+    h2 { font-family: var(--font-main); font-size: 1.05rem; font-weight: 700;
+         color: var(--text); margin: 0; }
     /* Testo */
     p { font-size: 0.97rem; margin: 0 0 0.85rem;
-        text-align: justify; hyphens: auto; }
+        text-align: left; }
     /* Liste descrittive */
     dl { margin: 0.3rem 0 0.8rem; }
-    dt { float: left; clear: left; width: 10.5rem; font-size: 0.83rem;
+    dt { float: left; clear: left; width: 8.5rem; font-size: 0.83rem;
          font-style: italic; color: var(--gray-light);
          padding-top: 0.15rem; padding-right: 1rem; line-height: 1.5; }
-    dd { margin-left: 11rem; margin-bottom: 0.7rem;
+    dd { margin-left: 8.8rem; margin-bottom: 1.1rem;
          font-size: 0.95rem; line-height: 1.65; }
+    dd p { margin: 0; font-size: inherit; }
     dd::after { content: ""; display: table; clear: both; }
     /* Liste nel contenuto (scopo a main per non influenzare la nav) */
     main ul { padding-left: 0; list-style: none; margin: 0.2rem 0 0.8rem; }
     main ul li { margin-bottom: 0.75rem; font-size: 0.95rem; line-height: 1.65;
-                 padding-left: 1.2rem; position: relative; }
-    main ul li::before { content: "—"; position: absolute; left: 0; color: var(--rule); }
+                 padding-left: 0; }
     /* Misc */
     .smallcaps { font-variant: small-caps; }
-    /* ── Sezioni collassabili (<details>/<summary>) ───────────────────────── */
-    /* Il summary diventa un flex container: l'<h1> sta a sinistra, il marker
-       +/− è un flex item accanto, sempre allineato sulla baseline del titolo
-       (non rischia di finire dentro il testo della sezione). I bordi e i
-       margini che erano sull'h1 si spostano sul summary, così il bordo passa
-       sotto sia il titolo che il marker. */
-    .cv-section { margin: 0; }
-    .cv-section[open] { margin-bottom: 2.4rem; }
+    /* Sezioni richiudibili: titolo e freccina, un filetto fra l'una e l'altra */
+    .cv-section { border-top: 1px solid var(--line); }
     .cv-section > summary {
-      list-style: none; cursor: pointer; outline: none;
-      display: flex; align-items: baseline; justify-content: space-between;
-      margin: 1.3rem 0 0.7rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--rule);
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 1rem 0;
     }
     .cv-section > summary::-webkit-details-marker { display: none; }
-    .cv-section > summary > h1 {
-      margin: 0; padding-bottom: 0; border-bottom: none; flex: 1;
-      font-size: 1.05rem;
-    }
-    .cv-section > summary::after {
-      content: "−";
-      color: var(--gray-light);
-      font-family: var(--font-sans);
-      font-size: 1.2rem; font-weight: 300; line-height: 1;
-      margin-left: 1rem; flex: 0 0 auto;
-      user-select: none; transition: color 0.15s;
-    }
-    .cv-section:not([open]) > summary::after { content: "+"; }
-    .cv-section > summary:hover::after { color: var(--blue-mid); }
+    .cv-section > summary > h1 { flex: 1; margin: 0; font-size: 1.4rem; }
+    .cv-section > summary:hover > h1 { color: var(--blue-mid); }
+    .cv-section[open] { padding-bottom: 1.6rem; }
 
-    /* ── Pubblicazioni: gerarchia 3 livelli (sezione › sottosezione › voce) ─ */
-    /* Voci: spaziatura compatta quando chiuse, un po' più aria quando aperte */
-    [data-section="pubblicazioni"] ul li {
-      margin-bottom: 0.45rem;
-      padding-left: 1.4rem;
-    }
-    [data-section="pubblicazioni"] li:has(details[open]) {
-      margin-bottom: 0.95rem;
-    }
-    /* Sottosezioni (Monografie, Curatele, Articoli, ecc.): header etichetta
-       maiuscoletto sans, separatore in alto, marcatore +/− a destra. */
-    details.pub-subsection {
-      margin: 0.55rem 0 0;
-      border-top: 1px solid var(--blue-pale);
-      padding-top: 0.55rem;
-    }
-    details.pub-subsection:first-of-type {
-      margin-top: 0.6rem;
-      border-top: none;
-      padding-top: 0;
-    }
+    /* Pubblicazioni: gruppi richiudibili (Monografie, Curatele, ecc.) */
     details.pub-subsection > summary {
-      list-style: none; cursor: pointer; outline: none;
-      display: flex; align-items: baseline; justify-content: space-between;
-      margin-bottom: 0;
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.45rem 0;
     }
-    details.pub-subsection[open] > summary { margin-bottom: 0.6rem; }
     details.pub-subsection > summary::-webkit-details-marker { display: none; }
-    details.pub-subsection > summary > h2 {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 0.9rem; font-weight: 600;
-      color: var(--gray);
-      flex: 1;
-    }
+    details.pub-subsection > summary > h2 { flex: 1; }
+    /* Freccina: verso destra se chiuso, verso il basso se aperto */
+    .cv-section > summary::after,
     details.pub-subsection > summary::after {
-      content: "−";
-      color: var(--gray-light);
-      font-family: var(--font-sans);
-      font-size: 1.1rem; font-weight: 300; line-height: 1;
-      margin-left: 1rem;
-      transition: color 0.15s;
+      content: ""; width: 0.42rem; height: 0.42rem; margin-right: 0.25rem;
+      border-right: 1.5px solid var(--gray-light);
+      border-bottom: 1.5px solid var(--gray-light);
+      transform: rotate(-45deg); transition: transform 0.15s;
     }
-    .pub-count { font-weight: 400; color: var(--gray-light); margin-left: 0.35rem; }
-    details.pub-subsection:not([open]) > summary::after { content: "+"; }
-    details.pub-subsection > summary:hover::after { color: var(--blue-mid); }
+    .cv-section[open] > summary::after,
+    details.pub-subsection[open] > summary::after { transform: rotate(45deg); }
     details.pub-subsection > summary:hover > h2 { color: var(--blue-mid); }
-    /* Toglie il margine ul/h2 vecchio che faceva il "buco" sotto l'header */
-    details.pub-subsection > ul { margin-top: 0.2rem; }
-    /* Ogni voce bibliografica è un <details class="pub-entry"> annidato:
-       il <summary> contiene il blocco titolo (sempre visibile), il blocco
-       dettagli (rivista, vol., anno, pp., DOI/URL) compare al click. */
-    [data-section="pubblicazioni"] details.pub-entry {
-      margin: 0;
-    }
-    [data-section="pubblicazioni"] details.pub-entry > summary {
-      list-style: none;
-      cursor: pointer;
-      outline: none;
-      display: inline;             /* il blocco è già il titolo csl-block */
-    }
-    [data-section="pubblicazioni"] details.pub-entry > summary::-webkit-details-marker {
-      display: none;
-    }
-    /* Stile del titolo (è il csl-block dentro il summary) */
-    [data-section="pubblicazioni"] details.pub-entry > summary > .csl-block {
-      font-size: 1.02rem;
-      line-height: 1.45;
-      color: var(--text);
-      margin-bottom: 0.15rem;
-      transition: color 0.15s;
-    }
-    [data-section="pubblicazioni"] details.pub-entry > summary:hover > .csl-block {
-      color: var(--blue);
-    }
-    /* Stile dei dettagli (csl-block subito dopo il summary) */
-    [data-section="pubblicazioni"] details.pub-entry > .csl-block {
-      font-size: 0.86rem;
-      line-height: 1.55;
-      color: var(--gray);
-      margin-top: 0.15rem;
-    }
-    [data-section="pubblicazioni"] details.pub-entry > .csl-block a {
-      color: var(--blue-mid);
+    .pub-count { font-weight: 400; color: var(--gray-light); margin-left: 0.25rem; }
+    details.pub-subsection > ul { margin: 0.2rem 0 1.4rem; }
+    [data-section="pubblicazioni"] li { margin-bottom: 0.95rem; line-height: 1.5; }
+    /* Voce: titolo e, sotto in grigio, sede e anno sempre visibili */
+    .pub-entry > .csl-block + .csl-block {
+      font-size: 0.88em; color: var(--gray); margin-top: 0.1rem;
+      overflow-wrap: anywhere;
     }
 
     /* Lista compatta per le "Principali linee di ricerca" nel Profilo */
     [data-profile-lang] ul        { margin: 0.2rem 0 0.6rem; }
-    [data-profile-lang] ul li     { margin-bottom: 0.05rem; line-height: 1.45; }
+    [data-profile-lang] ul li     { margin: 0 0 0.1rem 1.1rem; line-height: 1.5;
+                                    list-style: disc; }
+    [data-profile-lang] ul li::marker { color: var(--rule); }
     [data-profile-lang] ul li p   { margin: 0; }
     /* Selettore della lingua in cima alla pagina */
     .lang-toggle {
-      font-family: var(--font-sans); font-size: 0.78rem;
+      font-size: 0.88rem;
       color: var(--gray-light); font-weight: 400;
       text-transform: none; letter-spacing: 0;
-      margin-top: 0.8rem; margin-bottom: -1.6rem; user-select: none;
+      margin-top: 0.6rem; margin-bottom: -0.6rem; user-select: none;
       display: flex; justify-content: flex-end; align-items: center; gap: 0.15rem;
     }
     /* Touch target ≥ 28×28: soddisfa WCAG 2.5.8 (24px) con margine. */
@@ -1017,7 +934,7 @@
     /* Footer */
     footer { max-width: var(--max-width); margin: 3rem auto 0;
              padding: 1rem 1.5rem 2rem;
-             border-top: 1px solid var(--rule);
+             border-top: 1px solid var(--line);
              font-size: 0.78rem; color: var(--gray-light);
              font-family: var(--font-sans); }
     /* Link del footer: sottolineati per distinguerli dal testo grigio circostante. */
@@ -1037,47 +954,46 @@
     .nav-brand { display: none; }
     .nav-toggle {
       display: none;
-      background: none; border: none; color: #fff;
+      background: none; border: none; color: var(--blue);
       cursor: pointer; padding: 0.55rem 0.8rem;
       border-radius: 3px; line-height: 0;
       transition: background 0.15s;
     }
-    .nav-toggle:hover { background: rgba(255,255,255,0.12); }
-    /* Nav hamburger: tablet e mobile ≤ 1060px */
-    @media (max-width: 1060px) {
+    .nav-toggle:hover { background: var(--blue-pale); }
+    /* Nav hamburger: tablet e mobile ≤ 760px */
+    @media (max-width: 760px) {
       nav {
         overflow: visible;      /* il dropdown può sforare l'altezza della barra */
         display: flex; align-items: center; justify-content: space-between;
         padding: 0 0.3rem;
       }
       .nav-brand {
-        display: block; color: #fff;
-        font-family: var(--font-sans); font-size: 0.82rem;
-        font-weight: 600; letter-spacing: 0.04em;
+        display: block; color: var(--blue);
+        font-size: 1rem; font-weight: 700;
         padding: 0.72rem 0.6rem; white-space: nowrap;
       }
       .nav-toggle { display: flex; }
       nav ul {
         display: none; flex-direction: column; flex-wrap: nowrap;
         position: absolute; top: 100%; left: 0; right: 0;
-        background: var(--blue);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+        background: var(--bg); padding: 0.3rem 0 0.6rem;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.08);
         z-index: 200; min-width: 0; justify-content: flex-start;
       }
       nav.nav-open ul { display: flex; }
       nav ul li { width: 100%; }
-      nav ul li + li { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
-      nav ul li a { padding: 0.85rem 1.4rem; font-size: 0.82rem; }
+      nav ul li a { padding: 0.7rem 1.4rem; font-size: 1rem; }
     }
     /* Responsive fine (≤ 600px) */
     @media (max-width: 600px) {
-      html { font-size: 15px; }
+      html { font-size: 16px; }
       .cv-header { flex-direction: column-reverse; align-items: center; text-align: center;
                    gap: 1.2rem; }
+      .cv-info h1 { font-size: 2.1rem; }
       .cv-header p { text-align: center; }
       dt { float: none; width: auto; margin-bottom: 0.1rem; }
-      dd { margin-left: 0; padding-left: 0.8rem;
-           border-left: 2px solid var(--rule); margin-bottom: 1rem; }
+      dd { margin-left: 0; margin-bottom: 1rem; }
     }
 
   </style>
@@ -1353,18 +1269,18 @@ Cristina Cabani</span> <span data-profile-lang="it">e</span><span data-profile-l
 <span data-profile-lang="it">Di prossima uscita nella collana della Fondazione Bembo (2027).</span><span data-profile-lang="en" lang="en" hidden>Forthcoming in the Fondazione Bembo series (2027).</span></li>
 <li><span class="smallcaps">Giovan Francesco Loredan</span>, <em>Novelle
 amorose</em>, <span data-profile-lang="it">edizione critica commentata. In preparazione.</span><span data-profile-lang="en" lang="en" hidden>critical edition with commentary. In preparation.</span></li>
-<li><span class="citation" data-cites="lazzarini2021c"><details open class="pub-entry"><summary><div
+<li><span class="citation" data-cites="lazzarini2021c"><div class="pub-entry"><div
 class="csl-block"><em>I fiscali del Diavolo. Muratori, Fontanini e
-Castelvetro</em></div></summary><div class="csl-block">Pisa, ETS,
-2021</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020a"><details open class="pub-entry"><summary><div
+Castelvetro</em></div><div class="csl-block">Pisa, ETS,
+2021</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2020a"><div class="pub-entry"><div
 class="csl-block"><em>«Pazza cosa sarebbe la poesia». Alessandro Tassoni
-lettore del Trecento fra Barocco ed Età Muratoriana</em></div></summary><div
-class="csl-block">Modena, Franco Cosimo Panini, 2020</div></details></span></li>
-<li><span class="citation" data-cites="cortese2018a"><details open class="pub-entry"><summary><div
+lettore del Trecento fra Barocco ed Età Muratoriana</em></div><div
+class="csl-block">Modena, Franco Cosimo Panini, 2020</div></div></span></li>
+<li><span class="citation" data-cites="cortese2018a"><div class="pub-entry"><div
 class="csl-block"><span class="smallcaps">Giulio Cesare Cortese</span>,
-<em>La Rosa. Favola</em></div></summary><div class="csl-block">a cura di Andrea
-Lazzarini, Lucca, Pacini Fazzi, 2018</div></details></span></li>
+<em>La Rosa. Favola</em></div><div class="csl-block">a cura di Andrea
+Lazzarini, Lucca, Pacini Fazzi, 2018</div></div></span></li>
 </ul>
 </details><details class="pub-subsection"><summary><h2 data-cv_title_en="Edited volumes" id="curatele"><span data-profile-lang="it">Curatele</span><span data-profile-lang="en" lang="en" hidden>Edited volumes</span> <span class="pub-count">(5)</span></h2></summary>
 <ul>
@@ -1383,147 +1299,147 @@ Academia. Rivista di studi camporesiani» (nn. 1–2/2025 [2026])</span><span da
 <li><span data-profile-lang="it">(Insieme a</span><span data-profile-lang="en" lang="en" hidden>(With</span> <span class="smallcaps">Duccio Tongiorgi</span>) –
 <span data-profile-lang="it">Sezione di articoli su De Roberto in «Rassegna Europea della Letteratura
 Italiana» (61–62, 2023)</span><span data-profile-lang="en" lang="en" hidden>Section of articles on De Roberto in «Rassegna Europea della Letteratura Italiana» (61–62, 2023)</span></li>
-<li><span class="citation" data-cites="continilazzarini2020a"><details class="pub-entry"><summary><div
+<li><span class="citation" data-cites="continilazzarini2020a"><div class="pub-entry"><div
 class="csl-block"><span class="smallcaps">Federico Contini</span>, <span
 class="smallcaps">Andrea Lazzarini</span> (a cura di), <em>Francesco
-Bracciolini. Gli <span>«Ozi»</span> e la corte</em></div></summary><div
-class="csl-block">Pisa, Pisa University Press, 2020</div></details></span></li>
+Bracciolini. Gli <span>«Ozi»</span> e la corte</em></div><div
+class="csl-block">Pisa, Pisa University Press, 2020</div></div></span></li>
 </ul>
 </details><details class="pub-subsection"><summary><h2 data-cv_title_en="Journal articles"
 id="articoli-in-rivista"><span data-profile-lang="it">Articoli in rivista</span><span data-profile-lang="en" lang="en" hidden>Journal articles</span> <span class="pub-count">(25)</span></h2></summary>
 <ul>
-<li><span class="citation" data-cites="lazzarini2026b"><details class="pub-entry"><summary><div
+<li><span class="citation" data-cites="lazzarini2026b"><div class="pub-entry"><div
 class="csl-block"><em>Tasso e gli alienisti. Un excursus
-ottocentesco</em></div></summary><div class="csl-block">«DNA – Di Nulla Academia.
+ottocentesco</em></div><div class="csl-block">«DNA – Di Nulla Academia.
 Rivista di studi camporesiani», VI, 2025 [2026], fasc. 1, pp. 19-35,
 URL: <a href="https://dnacamporesi.unibo.it/article/view/25740"
-role="doc-biblioref">https://dnacamporesi.unibo.it/article/view/25740</a></div></details></span></li>
-<li><span class="citation" data-cites="murrulazzarini2026a"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://dnacamporesi.unibo.it/article/view/25740</a></div></div></span></li>
+<li><span class="citation" data-cites="murrulazzarini2026a"><div class="pub-entry"><div
 class="csl-block"><span class="smallcaps">Claudia Murru</span>, <span
-class="smallcaps">Andrea Lazzarini</span>, <em>Premessa</em></div></summary><div
+class="smallcaps">Andrea Lazzarini</span>, <em>Premessa</em></div><div
 class="csl-block">«DNA – Di Nulla Academia. Rivista di studi
 camporesiani», VI, 2025 [2026], fasc. 1, pp. 3-5, URL: <a
 href="https://dnacamporesi.unibo.it/article/view/25738"
-role="doc-biblioref">https://dnacamporesi.unibo.it/article/view/25738</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2025a"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://dnacamporesi.unibo.it/article/view/25738</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2025a"><div class="pub-entry"><div
 class="csl-block"><em>Ritratti di un falsario. Finzioni e fantasmi
 bibliografici nelle <span>«Lettere»</span> di Tommaso
-Stigliani</em></div></summary><div class="csl-block">«Studi secenteschi», LXVI,
-2025, pp. 113-147</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2025b"><details class="pub-entry"><summary><div
+Stigliani</em></div><div class="csl-block">«Studi secenteschi», LXVI,
+2025, pp. 113-147</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2025b"><div class="pub-entry"><div
 class="csl-block"><em>Non è poi così grave. Sul titolo dei Viceré di
-Federico De Roberto</em></div></summary><div class="csl-block">«Esperienze
+Federico De Roberto</em></div><div class="csl-block">«Esperienze
 letterarie», L, 2025, fasc. 1, pp. 99-108, DOI: <a
 href="https://doi.org/10.19272/202507901006"
-role="doc-biblioref">10.19272/202507901006</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2025c"><details class="pub-entry"><summary><div
-class="csl-block"><em>Varietà pinocchiesca</em></div></summary><div
+role="doc-biblioref">10.19272/202507901006</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2025c"><div class="pub-entry"><div
+class="csl-block"><em>Varietà pinocchiesca</em></div><div
 class="csl-block">«Oblio», XV, 2025, fasc. 51, pp. 180-192, URL: <a
 href="https://www.progettoblio.com/wp-content/uploads/2025/06/16.-Lazzarini-Varieta-pinocchiesca.pdf"
-role="doc-biblioref">https://www.progettoblio.com/wp-content/uploads/2025/06/16.-Lazzarini-Varieta-pinocchiesca.pdf</a></div></details></span></li>
-<li><span class="citation" data-cites="cabanilazzarini2025a"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://www.progettoblio.com/wp-content/uploads/2025/06/16.-Lazzarini-Varieta-pinocchiesca.pdf</a></div></div></span></li>
+<li><span class="citation" data-cites="cabanilazzarini2025a"><div class="pub-entry"><div
 class="csl-block"><span class="smallcaps">Maria Cristina Cabani</span>,
 <span class="smallcaps">Andrea Lazzarini</span>, <em>Districare i fili
 di un «drappo cangiante». Problemi e sfide del commento alla Secchia
-Rapita</em></div></summary><div class="csl-block">«Schede Umanistiche», XXXIX,
-2025, fasc. 2, pp. 183-201</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2024c"><details class="pub-entry"><summary><div
+Rapita</em></div><div class="csl-block">«Schede Umanistiche», XXXIX,
+2025, fasc. 2, pp. 183-201</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2024c"><div class="pub-entry"><div
 class="csl-block"><em>Vite «curiose, ben intrecciate e improvisamente
 disciolte». Sulla <span>«Settimana Santa ben avventurosamente
-sfuggita»</span> di Giovanni Ambrosio Marini</em></div></summary><div
-class="csl-block">«Generi», II, 2024, pp. 147-162</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2024d"><details class="pub-entry"><summary><div
+sfuggita»</span> di Giovanni Ambrosio Marini</em></div><div
+class="csl-block">«Generi», II, 2024, pp. 147-162</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2024d"><div class="pub-entry"><div
 class="csl-block"><em>Un ritrovato esemplare della <span>«Schiavitudine
 mondana ridotta in libertà»</span> di Giovanni Ambrosio
-Marini</em></div></summary><div class="csl-block">«Studi secenteschi», LXV, 2024,
-pp. 366-371</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2023a"><details class="pub-entry"><summary><div
+Marini</em></div><div class="csl-block">«Studi secenteschi», LXV, 2024,
+pp. 366-371</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2023a"><div class="pub-entry"><div
 class="csl-block"><em>«Tutto si paga». I <span>«Viceré»</span> e la
-degenerazione</em></div></summary><div class="csl-block">«Rassegna Europea della
-Letteratura Italiana», LXI–LXII, 2023, pp. 91-121</div></details></span></li>
-<li><span class="citation" data-cites="lazzarinitongiorgi2023a"><details class="pub-entry"><summary><div
+degenerazione</em></div><div class="csl-block">«Rassegna Europea della
+Letteratura Italiana», LXI–LXII, 2023, pp. 91-121</div></div></span></li>
+<li><span class="citation" data-cites="lazzarinitongiorgi2023a"><div class="pub-entry"><div
 class="csl-block"><span class="smallcaps">Andrea Lazzarini</span>, <span
 class="smallcaps">Duccio Tongiorgi</span>, <em>Letture dei
-«Viceré»</em></div></summary><div class="csl-block">«Rassegna Europea della
-Letteratura Italiana», LXI–LXII, 2023, pp. 11-15</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2022b"><details class="pub-entry"><summary><div
+«Viceré»</em></div><div class="csl-block">«Rassegna Europea della
+Letteratura Italiana», LXI–LXII, 2023, pp. 11-15</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2022b"><div class="pub-entry"><div
 class="csl-block"><em>Paradigma testuale, paradigma indiziario. Aspetti
 del lascito della critica stilistica sulla teoria di Francesco
-Orlando</em></div></summary><div class="csl-block">«L’Ulisse», XXV, 2022, pp.
+Orlando</em></div><div class="csl-block">«L’Ulisse», XXV, 2022, pp.
 37-48, URL: <a
 href="https://rivistaulisse.wordpress.com/2022/12/29/lulisse-25-stili-della-poesia-contemporanea/"
-role="doc-biblioref">https://rivistaulisse.wordpress.com/2022/12/29/lulisse-25-stili-della-poesia-contemporanea/</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2022a"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://rivistaulisse.wordpress.com/2022/12/29/lulisse-25-stili-della-poesia-contemporanea/</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2022a"><div class="pub-entry"><div
 class="csl-block"><em>«L’amore c’è soltanto nel titolo». Gli Amori di
-Federico De Roberto tra Bourget e Lombroso</em></div></summary><div
+Federico De Roberto tra Bourget e Lombroso</em></div><div
 class="csl-block">«Oblio», XII, 2022, fasc. 45, pp. 112-135, URL: <a
 href="https://www.progettoblio.com/wp-content/uploads/2022/06/18-Lazzarini-%C2%BDLamore-c%C2%BF-soltanto-nel-titolo-.pdf"
-role="doc-biblioref">https://www.progettoblio.com/wp-content/uploads/2022/06/18-Lazzarini-%C2%BDLamore-c%C2%BF-soltanto-nel-titolo-.pdf</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020f"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://www.progettoblio.com/wp-content/uploads/2022/06/18-Lazzarini-%C2%BDLamore-c%C2%BF-soltanto-nel-titolo-.pdf</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2020f"><div class="pub-entry"><div
 class="csl-block"><em>Gli autografi delle lettere di Alessandro Tassoni
 ad Albertino Barisoni. Osservazioni filologiche
-preliminari</em></div></summary><div class="csl-block">«Nuova Rivista di
+preliminari</em></div><div class="csl-block">«Nuova Rivista di
 Letteratura Italiana», XXIII, 2020, pp. 127-148, DOI: <a
 href="https://doi.org/10.4454/nrli.v23i2.366"
-role="doc-biblioref">10.4454/nrli.v23i2.366</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020b"><details class="pub-entry"><summary><div
+role="doc-biblioref">10.4454/nrli.v23i2.366</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2020b"><div class="pub-entry"><div
 class="csl-block"><em>Tra Aristotele e Alberti. Poesia e arti figurative
-nella <span>«Poetica»</span> di Lodovico Castelvetro</em></div></summary><div
+nella <span>«Poetica»</span> di Lodovico Castelvetro</em></div><div
 class="csl-block">«Giornale Storico della Letteratura Italiana», CXCVII,
-2020, pp. 101-120</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2019b"><details class="pub-entry"><summary><div
+2020, pp. 101-120</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2019b"><div class="pub-entry"><div
 class="csl-block"><em>Laura, Francesco e Tassoni. Una critica secentesca
-agli amori del Petrarca</em></div></summary><div
+agli amori del Petrarca</em></div><div
 class="csl-block">«Griseldaonline», XVIII, 2019, fasc. 2, pp. 45-62,
 URL: <a href="https://doi.org/10.6092/issn.1721-4777/9865"
-role="doc-biblioref">https://doi.org/10.6092/issn.1721-4777/9865</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2017c"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://doi.org/10.6092/issn.1721-4777/9865</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2017c"><div class="pub-entry"><div
 class="csl-block"><em><span>«Il Fiore della granadiglia»</span>. Una
 raccolta poetica del primo Seicento bolognese e il suo contesto
-europeo</em></div></summary><div class="csl-block">«Annali della Scuola Normale
-Superiore di Pisa», IX, 2017, pp. 101-125, 303-308</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2016a"><details class="pub-entry"><summary><div
+europeo</em></div><div class="csl-block">«Annali della Scuola Normale
+Superiore di Pisa», IX, 2017, pp. 101-125, 303-308</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2016a"><div class="pub-entry"><div
 class="csl-block"><em>Ancora sui rapporti tra letteratura dialettale
 riflessa e toscano: una dedicatoria di G. C. Cortese a G. B.
-Basile</em></div></summary><div class="csl-block">«Studi secenteschi», LVII, 2016,
-pp. 159-183</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2016b"><details class="pub-entry"><summary><div
+Basile</em></div><div class="csl-block">«Studi secenteschi», LVII, 2016,
+pp. 159-183</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2016b"><div class="pub-entry"><div
 class="csl-block"><em>Due esemplari ignoti delle Opere Burlesche di
-Giulio Cesare Cortese</em></div></summary><div class="csl-block">«Studi
-secenteschi», LVII, 2016, pp. 324-334</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2014a"><details class="pub-entry"><summary><div
+Giulio Cesare Cortese</em></div><div class="csl-block">«Studi
+secenteschi», LVII, 2016, pp. 324-334</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2014a"><div class="pub-entry"><div
 class="csl-block"><em>Poesia eroicomica e satira poetica: Tassoni,
-Bracciolini, Marino</em></div></summary><div class="csl-block">«Nuova Rivista di
-Letteratura Italiana», XVII, 2014, pp. 107-147</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2014b"><details class="pub-entry"><summary><div
+Bracciolini, Marino</em></div><div class="csl-block">«Nuova Rivista di
+Letteratura Italiana», XVII, 2014, pp. 107-147</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2014b"><div class="pub-entry"><div
 class="csl-block"><em>Qualche appunto sui <span>«Penultimi»</span> di
-Beppe Fenoglio</em></div></summary><div class="csl-block">«Italianistica», XLIII,
-2014, pp. 113-123</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2013a"><details class="pub-entry"><summary><div
+Beppe Fenoglio</em></div><div class="csl-block">«Italianistica», XLIII,
+2014, pp. 113-123</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2013a"><div class="pub-entry"><div
 class="csl-block"><em>Il «Potta di Modena». Precisazioni
 storico-linguistiche attorno a un personaggio della Secchia rapita di
-Alessandro Tassoni</em></div></summary><div class="csl-block">«Nuova Rivista di
-Letteratura Italiana», XVI, 2013, pp. 61-93</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2013c"><details class="pub-entry"><summary><div
+Alessandro Tassoni</em></div><div class="csl-block">«Nuova Rivista di
+Letteratura Italiana», XVI, 2013, pp. 61-93</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2013c"><div class="pub-entry"><div
 class="csl-block"><em>Materiali per <span>«Elegia di Pico
-Farnese»</span>. Fonti, modelli, incroci</em></div></summary><div
+Farnese»</span>. Fonti, modelli, incroci</em></div><div
 class="csl-block">«Italianistica», XLII, 2013, pp.
-11-33</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2013b"><details class="pub-entry"><summary><div
+11-33</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2013b"><div class="pub-entry"><div
 class="csl-block"><em>Una polemica attorno al <span>«Pastor fido in
-lingua napolitana»</span> di Domenico Basile</em></div></summary><div
+lingua napolitana»</span> di Domenico Basile</em></div><div
 class="csl-block">«Studi secenteschi», LIV, 2013, pp.
-187-203</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2011b"><details class="pub-entry"><summary><div
+187-203</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2011b"><div class="pub-entry"><div
 class="csl-block"><em>Ritratti, cortine, <span>«celesti arcani»</span>.
 Note su sacralità e profano nell’<span>«Adone»</span> di G. B.
-Marino</em></div></summary><div class="csl-block">«L’Ellisse», VI, 2011, pp.
-139-162</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2011a"><details class="pub-entry"><summary><div
+Marino</em></div><div class="csl-block">«L’Ellisse», VI, 2011, pp.
+139-162</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2011a"><div class="pub-entry"><div
 class="csl-block"><em>Una testimonianza di Tommaso Stigliani. Palazzi e
 libri di disegno in una dichiarazione di poetica
-mariniana</em></div></summary><div class="csl-block">«Italianistica», XL, 2011,
-pp. 73-85</div></details></span></li>
+mariniana</em></div><div class="csl-block">«Italianistica», XL, 2011,
+pp. 73-85</div></div></span></li>
 </ul>
 </details><details class="pub-subsection"><summary><h2 data-cv_title_en="Book chapters" id="parti-di-monografia"><span data-profile-lang="it">Parti di
 monografia</span><span data-profile-lang="en" lang="en" hidden>Book chapters</span> <span class="pub-count">(19)</span></h2></summary>
@@ -1540,154 +1456,154 @@ class="smallcaps">Andrea Lazzarini</span>, <span
 class="smallcaps">Giuseppe Lo Castro</span>, <span
 class="smallcaps">Stefania Mallamaci</span>, <span data-profile-lang="it">Roma, Lebeg. In corso di
 pubblicazione.</span><span data-profile-lang="en" lang="en" hidden>Roma, Lebeg. Forthcoming.</span></li>
-<li><span class="citation" data-cites="lazzarini2026a"><details class="pub-entry"><summary><div
+<li><span class="citation" data-cites="lazzarini2026a"><div class="pub-entry"><div
 class="csl-block"><em>Trame, caso e provvidenza. Ancora sulla storia
 redazionale delle <span>«Gare de’ disperati»</span> di G. A.
-Marini</em></div></summary><div class="csl-block">in <em>Regni di carta. Modelli
+Marini</em></div><div class="csl-block">in <em>Regni di carta. Modelli
 politici e rappresentazione del potere nel romanzo ligure e veneto del
 Seicento</em>, a cura di <span class="smallcaps">Marianna
 Liguori</span>, <span class="smallcaps">Alessandro Metlica</span>, Roma,
-Edizioni di Storia e Letteratura, 2026, pp. 135-156</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2025d"><details class="pub-entry"><summary><div
+Edizioni di Storia e Letteratura, 2026, pp. 135-156</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2025d"><div class="pub-entry"><div
 class="csl-block"><em>L’impossibilità dell’illusione. Intorno a
-Spasimo</em></div></summary><div class="csl-block">in <em>Lo sperimentalismo
+Spasimo</em></div><div class="csl-block">in <em>Lo sperimentalismo
 narrativo di Federico De Roberto</em>, a cura di <span
 class="smallcaps">Giovanni Maffei</span>, <span
 class="smallcaps">Concetta Maria Pagliuca</span>, Napoli, FedOAPress,
 2025, pp. 73-97, DOI: <a
 href="https://doi.org/10.6093/978-88-6887-367-7"
-role="doc-biblioref">10.6093/978-88-6887-367-7</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2024a"><details class="pub-entry"><summary><div
+role="doc-biblioref">10.6093/978-88-6887-367-7</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2024a"><div class="pub-entry"><div
 class="csl-block"><em>Tommaso Stigliani critico del romanzo barocco. Una
-sonettessa sul <span>«Cretideo»</span></em></div></summary><div
+sonettessa sul <span>«Cretideo»</span></em></div><div
 class="csl-block">in <em>Dal Barocco a Manzoni. Percorsi nella narrativa
 tra Sei e Ottocento per Quinto Marini</em>, a cura di <span
 class="smallcaps">Luca Beltrami</span>, <span class="smallcaps">Matteo
 Navone</span>, <span class="smallcaps">Giordano Rodda</span>, Pisa, ETS,
-2024, pp. 231-242</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2023e"><details class="pub-entry"><summary><div
+2024, pp. 231-242</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2023e"><div class="pub-entry"><div
 class="csl-block"><em>«Questo umano affetto e desiderio di viver dopo la
 morte». Intermittenze della volontà d’archivio in Alessandro
-Tassoni</em></div></summary><div class="csl-block">in <em>Volontà d’archivio.
+Tassoni</em></div><div class="csl-block">in <em>Volontà d’archivio.
 L’autore, le carte, l’opera</em>, a cura di <span
 class="smallcaps">Paola Italia</span>, <span class="smallcaps">Monica
-Zanardo</span>, Roma, Viella, 2023, pp. 317-331</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2023d"><details class="pub-entry"><summary><div
+Zanardo</span>, Roma, Viella, 2023, pp. 317-331</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2023d"><div class="pub-entry"><div
 class="csl-block"><em>Figure «armoniche» e «d’ingegno». Intorno a una
-questione di poetica secentesca</em></div></summary><div class="csl-block">in
+questione di poetica secentesca</em></div><div class="csl-block">in
 <em>La musica della poesia. Il suono e il senso nella lirica europea
 (1100-1600)</em>, a cura di <span class="smallcaps">Francesco
-Carapezza</span>, Pisa, Pacini, 2023, pp. 209-230</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2023c"><details class="pub-entry"><summary><div
+Carapezza</span>, Pisa, Pacini, 2023, pp. 209-230</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2023c"><div class="pub-entry"><div
 class="csl-block"><em>Basile petrarchista. Conservatorismo letterario e
 sperimentazione linguistica nella Napoli
-<span>‘Oziosa’</span></em></div></summary><div class="csl-block">in <em>Barocco
+<span>‘Oziosa’</span></em></div><div class="csl-block">in <em>Barocco
 meridiano. Studi per Gino Rizzo</em>, a cura di <span
 class="smallcaps">Pasquale Guaragnella</span> et al., Lecce, Argo, 2023,
-pp. 141-165</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2021d"><details class="pub-entry"><summary><div
+pp. 141-165</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2021d"><div class="pub-entry"><div
 class="csl-block"><em>Appunti su astronomia e astrologia nella
-produzione burlesca di Francesco Bracciolini</em></div></summary><div
+produzione burlesca di Francesco Bracciolini</em></div><div
 class="csl-block">in <em>Letteratura e Scienze. Atti delle sessioni
 parallele del XXIII Congresso dell’ADI (Associazione degli Italianisti),
 Pisa, 12-14 settembre 2019</em>, a cura di <span
 class="smallcaps">Alberto Casadei</span> et al., Roma, Adi editore,
 2021, URL: <a
 href="https://www.italianisti.it/pubblicazioni/atti-di-congresso/letteratura-e-scienze"
-role="doc-biblioref">https://www.italianisti.it/pubblicazioni/atti-di-congresso/letteratura-e-scienze</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2021a"><details class="pub-entry"><summary><div
+role="doc-biblioref">https://www.italianisti.it/pubblicazioni/atti-di-congresso/letteratura-e-scienze</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2021a"><div class="pub-entry"><div
 class="csl-block"><em>Un postillato giovanile di Alessandro Tassoni:
-l’<span>«Ercolano»</span> di Varchi</em></div></summary><div class="csl-block">in
+l’<span>«Ercolano»</span> di Varchi</em></div><div class="csl-block">in
 <em>Alessandro Tassoni e il poema eroicomico. Atti del convegno di
 Padova, 6-7 giugno 2019</em>, a cura di <span
 class="smallcaps">Elisabetta Selmi</span>, <span
 class="smallcaps">Francesco Roncen</span>, <span
 class="smallcaps">Stefano Fortin</span>, Lecce, Argo, 2021, pp.
-207-235</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2021b"><details class="pub-entry"><summary><div
+207-235</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2021b"><div class="pub-entry"><div
 class="csl-block"><em>Deconstructing Petrarch. Alessandro Tassoni’s
-Considerazioni sopra le Rime del Petrarca</em></div></summary><div
+Considerazioni sopra le Rime del Petrarca</em></div><div
 class="csl-block">in <em>Interpreting and Judging Petrarch’s Canzoniere
 in Early Modern Italy</em>, a cura di <span class="smallcaps">Maiko
-Favaro</span>, Cambridge, Legenda, 2021, pp. 117-135</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020g"><details class="pub-entry"><summary><div
+Favaro</span>, Cambridge, Legenda, 2021, pp. 117-135</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2020g"><div class="pub-entry"><div
 class="csl-block"><em>Cortese dopo Cortese. Realtà e finzione nel
 commento alla <span>«Vaiasseide»</span> di Bartolomeo
-Zito</em></div></summary><div class="csl-block">in <em>Letteratura dialettale a
+Zito</em></div><div class="csl-block">in <em>Letteratura dialettale a
 Napoli. Testi, problemi, prospettive</em>, a cura di <span
 class="smallcaps">Salvatore Iacolare</span>, <span
 class="smallcaps">Giuseppe Andrea Liberti</span>, Firenze, Cesati, 2020,
-pp. 17-39</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020c"><details class="pub-entry"><summary><div
+pp. 17-39</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2020c"><div class="pub-entry"><div
 class="csl-block"><em>La «maraviglia» e il «riso». Reazioni
-primo-seicentesche alle metafore <span>‘sregolate’</span></em></div></summary><div
+primo-seicentesche alle metafore <span>‘sregolate’</span></em></div><div
 class="csl-block">in <em>La misura del disordine. Miraggi e disincanti
 nella poesia barocca europea</em>, a cura di <span
 class="smallcaps">Carmen Gallo</span>, Pisa, Pacini, 2020, pp.
-131-158</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2020d"><details class="pub-entry"><summary><div
+131-158</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2020d"><div class="pub-entry"><div
 class="csl-block"><em>Un caso di esegesi burlesca nella Roma dei
-Barberini. Il Comento sopra i versi di Cecco Antonio</em></div></summary><div
+Barberini. Il Comento sopra i versi di Cecco Antonio</em></div><div
 class="csl-block">in <em>Francesco Bracciolini. Gli <span>«Ozi»</span> e
 la corte</em>, a cura di <span class="smallcaps">Federico
 Contini</span>, <span class="smallcaps">Andrea Lazzarini</span>, Pisa,
-Pisa University Press, 2020, pp. 107-175</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2018a"><details class="pub-entry"><summary><div
+Pisa University Press, 2020, pp. 107-175</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2018a"><div class="pub-entry"><div
 class="csl-block"><em>Appunti sulla ricezione italiana di Ausiàs March.
-Prima e dopo le Considerazioni di Alessandro Tassoni</em></div></summary><div
+Prima e dopo le Considerazioni di Alessandro Tassoni</em></div><div
 class="csl-block">in <em>Ausiàs March e il canone europeo</em>, a cura
 di <span class="smallcaps">Benedetta Aldinucci</span>, <span
 class="smallcaps">Cèlia Nadal Pasqual</span>, Alessandria, Edizioni
-dell’Orso, 2018, pp. 217-249</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2017b"><details class="pub-entry"><summary><div
+dell’Orso, 2018, pp. 217-249</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2017b"><div class="pub-entry"><div
 class="csl-block"><em>Attorno alle <span>«Considerazioni sopra le Rime
-del Petrarca»</span></em></div></summary><div class="csl-block">in <em>Alessandro
+del Petrarca»</span></em></div><div class="csl-block">in <em>Alessandro
 Tassoni. Poeta, erudito, diplomatico nell’Europa dell’Età Moderna</em>,
 a cura di <span class="smallcaps">Maria Cristina Cabani</span>, <span
 class="smallcaps">Duccio Tongiorgi</span>, Modena, Franco Cosimo Panini,
-2017, pp. 121-138</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2016c"><details class="pub-entry"><summary><div
-class="csl-block"><em>Canto VII</em></div></summary><div class="csl-block">in
+2017, pp. 121-138</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2016c"><div class="pub-entry"><div
+class="csl-block"><em>Canto VII</em></div><div class="csl-block">in
 <em>Lettura della Secchia rapita</em>, a cura di <span
 class="smallcaps">Davide Conrieri</span>, <span
 class="smallcaps">Pasquale Guaragnella</span>, Lecce, Argo, 2016, pp.
-89-105</div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2012b"><details class="pub-entry"><summary><div
+89-105</div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2012b"><div class="pub-entry"><div
 class="csl-block"><em>4. Le fonti su Massimo Stanzione, intorno
-all’Accademia degli Oziosi e 5. Il manoscritto XIV E 10</em></div></summary><div
+all’Accademia degli Oziosi e 5. Il manoscritto XIV E 10</em></div><div
 class="csl-block">in <span class="smallcaps">Floriana Conte</span>,
 <em>Tra Napoli e Milano. Viaggi di artisti nell’Italia del Seicento. 1.
 Da Tanzio da Varallo a Massimo Stanzione</em>, Firenze, Edifir, 2012,
-pp. 306-398</div></details></span></li>
-<li><span class="citation" data-cites="contelazzarini2012a"><details class="pub-entry"><summary><div
+pp. 306-398</div></div></span></li>
+<li><span class="citation" data-cites="contelazzarini2012a"><div class="pub-entry"><div
 class="csl-block"><span class="smallcaps">Floriana Conte</span>, <span
 class="smallcaps">Andrea Lazzarini</span>, <em>Proposte per Massimo
 Stanzione (e una premessa su Salvator Rosa): 1. La cronologia, le
-iconografie, i committenti; 2. Le fonti</em></div></summary><div
+iconografie, i committenti; 2. Le fonti</em></div><div
 class="csl-block">in <em>La pittura italiana del Seicento all’Ermitage.
 Ricerche e riflessioni. Atti del convegno internazionale (Roma, Palazzo
 Barberini, 19-20 ottobre 2011)</em>, a cura di <span
 class="smallcaps">Francesca Cappelletti</span>, <span
 class="smallcaps">Irina Artemieva</span>, Firenze, EDIFIR, 2012, pp.
-185-226 [Lazzarini: 207-215, note 57-97]</div></details></span></li>
+185-226 [Lazzarini: 207-215, note 57-97]</div></div></span></li>
 </ul>
 </details><details class="pub-subsection"><summary><h2 data-cv_title_en="Encyclopedia entries"
 id="voci-di-enciclopedia"><span data-profile-lang="it">Voci di enciclopedia</span><span data-profile-lang="en" lang="en" hidden>Encyclopedia entries</span> <span class="pub-count">(2)</span></h2></summary>
 <ul>
-<li><span class="citation" data-cites="lazzarini2019a"><details class="pub-entry"><summary><div
-class="csl-block"><em>Tassoni, Alessandro</em></div></summary><div
+<li><span class="citation" data-cites="lazzarini2019a"><div class="pub-entry"><div
+class="csl-block"><em>Tassoni, Alessandro</em></div><div
 class="csl-block">in <em>Dizionario Biografico degli Italiani</em>,
 Roma, Istituto della Enciclopedia Italiana, 2019, vol. XCV, pp. 150-156,
 URL: <a
 href="https://www.treccani.it/enciclopedia/alessandro-tassoni_%28Dizionario-Biografico%29/"
-role="doc-biblioref">https://www.treccani.it/enciclopedia/alessandro-tassoni_%28Dizionario-Biografico%29/</a></div></details></span></li>
-<li><span class="citation" data-cites="lazzarini2023b"><details class="pub-entry"><summary><div
-class="csl-block"><em>Stigliani, Tommaso</em></div></summary><div
+role="doc-biblioref">https://www.treccani.it/enciclopedia/alessandro-tassoni_%28Dizionario-Biografico%29/</a></div></div></span></li>
+<li><span class="citation" data-cites="lazzarini2023b"><div class="pub-entry"><div
+class="csl-block"><em>Stigliani, Tommaso</em></div><div
 class="csl-block">in <em>Dizionario Biografico degli Italiani</em>,
 Roma, Istituto della Enciclopedia Italiana, 2019 [2023], vol. XCIV, URL:
 <a
 href="https://www.treccani.it/enciclopedia/bio-stigliani-tommaso-tomaso_%28Dizionario-Biografico%29/"
-role="doc-biblioref">https://www.treccani.it/enciclopedia/bio-stigliani-tommaso-tomaso_%28Dizionario-Biografico%29/</a></div></details></span></li>
+role="doc-biblioref">https://www.treccani.it/enciclopedia/bio-stigliani-tommaso-tomaso_%28Dizionario-Biografico%29/</a></div></div></span></li>
 </ul>
 </details></details>
 <details class="cv-section" data-section="digital-humanities">
